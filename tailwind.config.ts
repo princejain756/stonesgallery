@@ -13,6 +13,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -47,6 +51,17 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        marble: {
+          white: "hsl(var(--marble-white))",
+          cream: "hsl(var(--cream))",
+          stone: "hsl(var(--warm-stone))",
+        },
+        gold: {
+          DEFAULT: "hsl(var(--deep-gold))",
+          accent: "hsl(var(--accent))",
+        },
+        sage: "hsl(var(--sage))",
+        charcoal: "hsl(var(--charcoal))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
