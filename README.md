@@ -60,6 +60,26 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
+## Contact Form Configuration
+
+The quote form supports client-side validation and optional real submission.
+
+- Set `VITE_CONTACT_ENDPOINT` in your environment to POST submissions as JSON.
+  - Example payload: `{ name, email, phone?, company?, projectType?, message, turnstile? }`
+  - Return `200 OK` on success.
+- Honeypot is enabled via a hidden `hp` field to reduce bot spam.
+- Turnstile (optional): set `VITE_TURNSTILE_SITEKEY` to render Cloudflare Turnstile.
+  - Validate the `turnstile` token on your server.
+
+Without `VITE_CONTACT_ENDPOINT`, submissions are logged to the console and a success toast is shown (for demo).
+
+## Performance Notes
+
+- Sections below the hero are lazy-loaded with `React.lazy` + `Suspense`.
+- Images use a progressive loader with a shimmer placeholder and `decoding="async"`.
+- The hero background image is hinted via a hidden `<img>` with `fetchPriority="high"`.
+- Animations respect `prefers-reduced-motion` and most are `motion-safe` gated.
+
 ## How can I deploy this project?
 
 Simply open [Lovable](https://lovable.dev/projects/414bd289-14ca-4055-89bd-67e7c9846d6d) and click on Share -> Publish.
@@ -71,3 +91,4 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+# stones-gallery
