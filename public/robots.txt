@@ -1,16 +1,66 @@
+# Robots.txt for stonesgallery.in
+# Last updated: 2024-12-19
+
+# Allow all search engines to crawl
 User-agent: *
 Allow: /
+
+# Block sensitive directories
 Disallow: /admin/
 Disallow: /api/
 Disallow: /private/
+Disallow: /_next/
+Disallow: /node_modules/
+Disallow: /src/
+
+# Block file types that shouldn't be indexed
 Disallow: /*.json$
 Disallow: /*.xml$
+Disallow: /*.txt$
+Disallow: /*.log$
 
-# Block crawl of dev/preview routes (none currently)
-# Disallow: /preview/
+# Block crawl of dev/preview routes
+Disallow: /preview/
+Disallow: /staging/
+Disallow: /test/
+
+# Specific bot instructions
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Slurp
+Allow: /
+Crawl-delay: 2
+
+User-agent: DuckDuckBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 2
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 2
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
 
 # Sitemaps
 Sitemap: https://stonesgallery.in/sitemap.xml
 
-# Crawl-delay for respectful crawling
-Crawl-delay: 1
+# Host directive (preferred domain)
+Host: https://stonesgallery.in
