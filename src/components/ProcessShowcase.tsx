@@ -1,7 +1,34 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import workshopImage from "@/assets/workshop.jpg";
+import ProgressiveImg from "@/components/ProgressiveImg";
+import { useState } from "react";
+import CallRecipientSelector from "@/components/CallRecipientSelector";
 
 const ProcessShowcase = () => {
+  const [isCallModalOpen, setIsCallModalOpen] = useState(false);
+
+  const handleScheduleConsultation = () => {
+    setIsCallModalOpen(true);
+  };
+
+  const handleGetQuote = () => {
+    // Scroll to contact section
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleRecipientSelect = (person: any) => {
+    console.log("Call scheduled with:", person.name);
+    // Optional: Track call scheduling for analytics
+  };
+
+  const handleModalClose = () => {
+    setIsCallModalOpen(false);
+  };
+
   const processes = [
     {
       step: "01",
@@ -41,21 +68,21 @@ const ProcessShowcase = () => {
   ];
 
   return (
-    <section className="py-24 bg-gradient-to-br from-primary/5 via-background to-accent/5 relative overflow-hidden">
+    <section id="process" className="py-24 bg-gradient-to-br from-primary/5 via-background to-accent/5 relative overflow-hidden" aria-labelledby="process-heading">
       {/* Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-10 w-32 h-32 bg-accent/10 rounded-full blur-xl animate-float"></div>
-        <div className="absolute bottom-1/4 right-10 w-48 h-48 bg-primary/10 rounded-full blur-xl animate-float" style={{animationDelay: '1s'}}></div>
+      <div className="absolute inset-0" aria-hidden>
+        <div className="absolute top-1/4 left-10 w-32 h-32 bg-accent/10 rounded-full blur-xl motion-safe:animate-float"></div>
+        <div className="absolute bottom-1/4 right-10 w-48 h-48 bg-primary/10 rounded-full blur-xl motion-safe:animate-float" style={{animationDelay: '1s'}}></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-20 animate-fade-in">
+        <div className="text-center mb-20 motion-safe:animate-fade-in">
           <div className="inline-flex items-center gap-2 bg-accent/10 px-6 py-2 rounded-full mb-6">
-            <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+            <span className="w-2 h-2 bg-accent rounded-full motion-safe:animate-pulse"></span>
             <span className="text-accent font-medium">Our Process</span>
           </div>
           
-          <h2 className="text-5xl md:text-7xl font-bold mb-8">
+          <h2 id="process-heading" className="text-5xl md:text-7xl font-bold mb-8">
             <span className="text-gradient">Craftsmanship</span>
             <span className="text-accent"> Journey</span>
           </h2>
@@ -72,7 +99,7 @@ const ProcessShowcase = () => {
             {processes.map((process, index) => (
               <Card 
                 key={process.step}
-                className="group hover:scale-105 transition-all duration-500 card-shadow hover:elegant-shadow animate-slide-up"
+                className="group hover:scale-105 transition-all duration-500 card-shadow hover:elegant-shadow motion-safe:animate-slide-up"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 <CardContent className="p-8">
@@ -100,24 +127,27 @@ const ProcessShowcase = () => {
           </div>
 
           {/* Workshop Image */}
-          <div className="relative animate-fade-in" style={{animationDelay: '0.3s'}}>
+          <div className="relative motion-safe:animate-fade-in" style={{animationDelay: '0.3s'}}>
             <div className="marble-texture p-6 rounded-3xl elegant-shadow">
-              <img 
-                src={workshopImage} 
+              <ProgressiveImg
+                src={workshopImage}
                 alt="Marble craftsmanship workshop"
-                className="w-full h-96 object-cover rounded-2xl"
+                className="h-96 rounded-2xl"
+                loading="lazy"
+                decoding="async"
+                sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>
             
             {/* Floating Stats */}
-            <div className="absolute -top-6 -left-6 glass-effect p-4 rounded-xl animate-float">
+            <div className="absolute -top-6 -left-6 glass-effect p-4 rounded-xl motion-safe:animate-float" aria-hidden="true">
               <div className="text-center">
                 <div className="text-2xl font-bold text-accent">6+</div>
                 <div className="text-sm text-muted-foreground">Years Experience</div>
               </div>
             </div>
             
-            <div className="absolute -bottom-6 -right-6 glass-effect p-4 rounded-xl animate-float" style={{animationDelay: '1s'}}>
+            <div className="absolute -bottom-6 -right-6 glass-effect p-4 rounded-xl motion-safe:animate-float" style={{animationDelay: '1s'}} aria-hidden="true">
               <div className="text-center">
                 <div className="text-2xl font-bold text-accent">100+</div>
                 <div className="text-sm text-muted-foreground">Masterpieces</div>
@@ -127,7 +157,7 @@ const ProcessShowcase = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center animate-fade-in" style={{animationDelay: '0.8s'}}>
+        <div className="text-center motion-safe:animate-fade-in" style={{animationDelay: '0.8s'}}>
           <div className="glass-effect p-8 rounded-3xl max-w-3xl mx-auto">
             <h3 className="text-3xl font-bold text-charcoal mb-4">
               Ready to Start Your <span className="text-accent">Custom Project?</span>
@@ -136,18 +166,32 @@ const ProcessShowcase = () => {
               Every masterpiece begins with a conversation. Let's discuss your vision and bring it to life in marble.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="gold-gradient text-accent-foreground px-8 py-4 rounded-xl font-semibold hover:scale-105 transition-all duration-300">
+              <Button
+                onClick={handleScheduleConsultation}
+                className="gold-gradient text-accent-foreground px-8 py-4 rounded-xl font-semibold hover:scale-105 transition-all duration-300"
+              >
                 <span className="mr-2">📞</span>
                 Schedule Consultation
-              </button>
-              <button className="glass-effect border-2 border-accent text-accent px-8 py-4 rounded-xl font-semibold hover:bg-accent hover:text-accent-foreground transition-all duration-300">
+              </Button>
+              <Button
+                onClick={handleGetQuote}
+                variant="outline"
+                className="glass-effect border-2 border-accent text-accent px-8 py-4 rounded-xl font-semibold hover:bg-accent hover:text-accent-foreground transition-all duration-300"
+              >
                 <span className="mr-2">📋</span>
                 Get Quote
-              </button>
+              </Button>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Call Recipient Selector Modal */}
+      <CallRecipientSelector
+        isOpen={isCallModalOpen}
+        onClose={handleModalClose}
+        onSelectRecipient={handleRecipientSelect}
+      />
     </section>
   );
 };

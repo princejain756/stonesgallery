@@ -1,0 +1,17 @@
+node_modules
+.git
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+miraclestonex_images/
+scrape_images.py
+simple_scraper.py
+wordpress_scraper.py
+requirements.txt
+simple_requirements.txt
+SCRAPER_README.md
+about.md
+*.py
+*.txt
+*.md

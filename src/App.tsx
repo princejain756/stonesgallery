@@ -4,24 +4,51 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
+import Gallery from "./pages/Gallery";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
+import OurServices from "./pages/OurServices";
+import ReligiousStatues from "./pages/ReligiousStatues";
+import CustomSculptures from "./pages/CustomSculptures";
+import DecorativeArtifacts from "./pages/DecorativeArtifacts";
+import ArchitecturalElements from "./pages/ArchitecturalElements";
+import MarbleGuide from "./pages/MarbleGuide";
+import CareMaintenance from "./pages/CareMaintenance";
+import DesignInspiration from "./pages/DesignInspiration";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import ProductDetail from "./pages/ProductDetail";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/services" element={<OurServices />} />
+            <Route path="/services/religious-statues" element={<ReligiousStatues />} />
+            <Route path="/services/custom-sculptures" element={<CustomSculptures />} />
+            <Route path="/services/decorative-artifacts" element={<DecorativeArtifacts />} />
+            <Route path="/services/architectural-elements" element={<ArchitecturalElements />} />
+            <Route path="/marble-guide" element={<MarbleGuide />} />
+            <Route path="/care-maintenance" element={<CareMaintenance />} />
+            <Route path="/design-inspiration" element={<DesignInspiration />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/product/:slug" element={<ProductDetail />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </ThemeProvider>
 );
 
 export default App;

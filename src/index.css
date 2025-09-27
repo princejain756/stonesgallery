@@ -7,10 +7,15 @@ All colors MUST be HSL.
 */
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
   :root {
     /* Marble-inspired color palette */
     --background: 45 12% 97%;
-    --foreground: 30 8% 15%;
+    /* Body text similar to #414141 */
+    --foreground: 0 0% 25%;
 
     --card: 0 0% 100%;
     --card-foreground: 30 8% 15%;
@@ -30,8 +35,8 @@ All colors MUST be HSL.
     --muted: 120 8% 85%;
     --muted-foreground: 30 8% 45%;
 
-    /* Gold accent */
-    --accent: 42 78% 65%;
+    /* Gold accent close to rgb(194,148,70) => hsl(37.7,50.4%,51.8%) */
+    --accent: 38 50% 52%;
     --accent-foreground: 30 8% 15%;
 
     --destructive: 0 84.2% 60.2%;
@@ -118,20 +123,138 @@ All colors MUST be HSL.
 }
 
 @layer base {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
   * {
     @apply border-border;
   }
 
   body {
     @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-wrap: balance;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif;
+    @apply font-sans;
+  }
+  :where(section) {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Accessible focus styles */
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
   }
 }
 
 @layer components {
+  /* Premium gold gradient text */
+  .text-gold {
+    background: linear-gradient(180deg, hsl(var(--accent)) 0%, hsl(var(--deep-gold)) 60%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hero panel with soft inner shadow and blur */
+  .hero-panel {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--marble-white) / 0.7),
+      hsl(var(--cream) / 0.55)
+    );
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+    box-shadow:
+      0 30px 80px -30px hsl(var(--charcoal) / 0.25),
+      inset 0 1px 0 hsl(var(--marble-white) / 0.6),
+      inset 0 -1px 0 hsl(var(--cream) / 0.3);
+  }
+  .dark .hero-panel {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--background) / 0.6),
+      hsl(var(--primary) / 0.5)
+    );
+    border-color: hsl(var(--border) / 0.5);
+    box-shadow:
+      0 30px 80px -30px hsl(var(--charcoal) / 0.55),
+      inset 0 1px 0 hsl(var(--marble-white) / 0.08),
+      inset 0 -1px 0 hsl(var(--cream) / 0.06);
+  }
+
+  /* Soft gold ring glow */
+  .gold-ring {
+    position: absolute;
+    inset: -20% -10% -20% -10%;
+    background: radial-gradient(60% 60% at 50% 40%, hsl(var(--accent) / 0.18), transparent 60%),
+      radial-gradient(35% 35% at 70% 70%, hsl(var(--deep-gold) / 0.12), transparent 70%);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+
+  /* Small decorative sparkles */
+  .sparkle {
+    width: 6px;
+    height: 6px;
+    background: hsl(var(--accent));
+    border-radius: 9999px;
+    box-shadow: 0 0 10px hsl(var(--accent) / 0.8);
+  }
+
+  /* Ornate divider under the hero heading */
+  .ornate-divider {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--deep-gold)), transparent);
+    margin: 1rem 0;
+  }
+  .ornate-divider::before,
+  .ornate-divider::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    background: hsl(var(--accent));
+    transform: rotate(45deg);
+    border-radius: 1px;
+    opacity: 0.6;
+  }
+  .ornate-divider::before { left: 15%; }
+  .ornate-divider::after { right: 15%; }
+
+  /* Subtle chip pill */
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium border;
+    background: linear-gradient(180deg, hsl(var(--marble-white) / 0.75), hsl(var(--cream) / 0.55));
+    backdrop-filter: blur(8px);
+  }
+  .dark .chip {
+    background: linear-gradient(180deg, hsl(var(--background) / 0.5), hsl(var(--primary) / 0.4));
+    border-color: hsl(var(--border) / 0.5);
+  }
+
+  /* Button shine effect */
+  .btn-shine { position: relative; overflow: hidden; }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -30%;
+    width: 20%;
+    height: 200%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    transform: translateX(-200%) rotate(25deg);
+    pointer-events: none;
+  }
+  .btn-shine:hover::after { transition: transform 0.8s ease; transform: translateX(600%) rotate(25deg); }
+
   .marble-texture {
     background-image: 
       radial-gradient(circle at 25% 25%, hsl(var(--marble-white) / 0.8) 0%, transparent 25%),
@@ -222,4 +345,169 @@ All colors MUST be HSL.
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.2);
   }
+
+  /* Enhanced Hero Styles */
+  .hero-gradient-enhanced {
+    background: linear-gradient(135deg, 
+      hsl(var(--background) / 0.95) 0%, 
+      hsl(var(--primary) / 0.8) 30%,
+      hsl(var(--accent) / 0.1) 70%,
+      hsl(var(--background) / 0.9) 100%);
+  }
+
+  .hero-text-shadow {
+    text-shadow: 0 4px 20px hsl(var(--charcoal) / 0.3);
+  }
+
+  .hero-glow {
+    box-shadow: 
+      0 0 40px hsl(var(--accent) / 0.2),
+      0 0 80px hsl(var(--accent) / 0.1),
+      inset 0 1px 0 hsl(var(--marble-white) / 0.3);
+  }
+
+  .statue-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .statue-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 25px 50px -12px hsl(var(--charcoal) / 0.25);
+  }
+
+  /* Custom blog prose styling */
+  .prose {
+    color: hsl(var(--foreground));
+    max-width: none;
+  }
+
+  .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+    color: hsl(var(--foreground));
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+
+  .prose h2 {
+    font-size: 2rem;
+    font-weight: 500; /* match target mid weight */
+    letter-spacing: 1.5px; /* target site h2 tracking */
+    color: hsl(var(--accent));
+    border-bottom: 2px solid hsl(var(--accent) / 0.2);
+    padding-bottom: 0.5rem;
+  }
+
+  /* Eyebrow CTA link (uppercase, spaced, 12px) */
+  .eyebrow-link {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #000;
+  }
+  .dark .eyebrow-link { color: hsl(var(--accent-foreground)); }
+
+  .prose h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .prose p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    font-size: 1.125rem;
+  }
+
+  .prose strong {
+    font-weight: 600;
+    color: hsl(var(--accent));
+  }
+
+  .prose ul, .prose ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  .prose ul li {
+    list-style-type: disc;
+  }
+
+  .prose ol li {
+    list-style-type: decimal;
+  }
+
+  /* Blog-specific improvements */
+  .blog-content blockquote {
+    border-left: 4px solid hsl(var(--accent));
+    padding-left: 1rem;
+    margin: 2rem 0;
+    font-style: italic;
+    background: hsl(var(--muted) / 0.3);
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+  }
+
+  .blog-content code {
+    background: hsl(var(--muted));
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-size: 0.875em;
+  }
+
+  .blog-content pre {
+    background: hsl(var(--muted));
+    padding: 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .blog-content pre code {
+    background: transparent;
+    padding: 0;
+  }
+}
+
+/* Reduced motion: respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Skip link styling */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  z-index: 1000;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
 }
