@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Gem, Crown, Heart, Home } from "lucide-react";
 import { useState } from "react";
 import WhatsAppRecipientSelector from "@/components/WhatsAppRecipientSelector";
+import SEO from "@/components/SEO";
 
 const DecorativeArtifacts = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -113,6 +114,11 @@ const DecorativeArtifacts = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Decorative Marble Artifacts in Bangalore — Vases, Panels, Home Decor"
+        description="Premium decorative marble artifacts including vases, wall panels, garden decor and luxury centerpieces. Custom designs available in Bangalore."
+        canonicalPath="/services/decorative-artifacts"
+      />
       <Header />
 
       {/* Hero Section */}
@@ -201,6 +207,22 @@ const DecorativeArtifacts = () => {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Bangalore CTA */}
+      <section className="py-10 bg-accent/5">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Link to="/bangalore/marble-statues" className="p-6 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+            <div className="text-sm text-muted-foreground">Bangalore</div>
+            <div className="text-xl font-semibold">Buy Marble Statues in Bangalore</div>
+            <p className="text-sm text-muted-foreground mt-2">See local guidance, FAQs and featured pieces for Bengaluru customers.</p>
+          </Link>
+          <Link to="/bangalore/custom-marble-sculptures" className="p-6 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+            <div className="text-sm text-muted-foreground">Bangalore</div>
+            <div className="text-xl font-semibold">Custom Marble Sculptures — Local Page</div>
+            <p className="text-sm text-muted-foreground mt-2">Commission bespoke decor with premium finishes and safe delivery.</p>
+          </Link>
         </div>
       </section>
 

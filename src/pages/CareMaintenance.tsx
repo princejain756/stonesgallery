@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { ArrowRight, Droplets, Shield, Sparkles, Wrench } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const CareMaintenance = () => {
   const maintenanceSchedule = [
@@ -155,6 +156,11 @@ const CareMaintenance = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Marble Care & Maintenance — Cleaning, Sealing and Protection"
+        description="Learn how to clean marble, prevent stains, seal surfaces and maintain your marble statues, countertops and floors for decades."
+        canonicalPath="/care-maintenance"
+      />
       <Header />
 
       {/* Hero Section */}

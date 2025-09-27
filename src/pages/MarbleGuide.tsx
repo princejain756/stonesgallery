@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { ArrowRight, Info, Star, CheckCircle, AlertTriangle } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const MarbleGuide = () => {
   const marbleTypes = [
@@ -154,6 +155,11 @@ const MarbleGuide = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Marble Guide — Types, Uses and Buying Tips"
+        description="Understand marble types like Makrana, Carrara, Calacatta and more. Learn applications, maintenance tips and how to choose marble for your project."
+        canonicalPath="/marble-guide"
+      />
       <Header />
 
       {/* Hero Section */}

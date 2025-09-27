@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Building, Castle, Columns, Shield } from "lucide-react";
 import { useState } from "react";
 import WhatsAppRecipientSelector from "@/components/WhatsAppRecipientSelector";
+import SEO from "@/components/SEO";
 
 const ArchitecturalElements = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -113,6 +114,11 @@ const ArchitecturalElements = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Architectural Marble Elements in Bangalore — Columns, Cladding, Fireplaces"
+        description="Precision‑crafted architectural marble elements including columns, archways, balustrades, fireplace surrounds and facade cladding. Engineered for performance."
+        canonicalPath="/services/architectural-elements"
+      />
       <Header />
 
       {/* Hero Section */}
@@ -201,6 +207,17 @@ const ArchitecturalElements = () => {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Bangalore CTA */}
+      <section className="py-10 bg-accent/5">
+        <div className="max-w-7xl mx-auto px-6">
+          <Link to="/bangalore/marble-temples-architectural-elements" className="block p-6 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+            <div className="text-sm text-muted-foreground">Bangalore</div>
+            <div className="text-xl font-semibold">Marble Temples & Architectural Elements — Local Page</div>
+            <p className="text-sm text-muted-foreground mt-2">Engineering guidance, applications and featured works tailored for Bengaluru projects.</p>
+          </Link>
         </div>
       </section>
 

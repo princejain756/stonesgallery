@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Users, Award, Clock, Shield } from "lucide-react";
 import { useState } from "react";
 import WhatsAppRecipientSelector from "@/components/WhatsAppRecipientSelector";
+import SEO from "@/components/SEO";
 
 const OurServices = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -29,6 +30,15 @@ const OurServices = () => {
   const handleModalClose = () => {
     setIsModalOpen(false);
     setInquiryData(null);
+  };
+
+  const openQuickQuote = () => {
+    setInquiryData({
+      serviceName: "Services — Quick Quote",
+      serviceType: "General Quote",
+      message: "Hello! I’d like a quick quote for marble services in Bangalore. Please reach me on WhatsApp.",
+    });
+    setIsModalOpen(true);
   };
 
   const services = [
@@ -71,6 +81,11 @@ const OurServices = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Marble Services in Bangalore — Religious Idols, Custom Sculptures, Architecture"
+        description="End-to-end marble services: religious statue manufacturing, custom sculptures, decorative artifacts and architectural elements. Premium craftsmanship in Bangalore."
+        canonicalPath="/services"
+      />
       <Header />
 
       {/* Hero Section */}
@@ -154,6 +169,28 @@ const OurServices = () => {
               </Card>
             ))}
           </div>
+
+          {/* Bangalore CTAs */}
+          <div className="mt-12">
+            <h3 className="text-2xl font-bold text-charcoal mb-4">Serving Bangalore? Explore Local Pages</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Link to="/bangalore/hindu-marble-idols" className="p-5 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+                <div className="text-sm text-muted-foreground mb-2">Bangalore</div>
+                <div className="font-semibold">Hindu Marble Idols</div>
+                <div className="text-xs text-muted-foreground mt-1">Shiva • Krishna • Ganesha • Durga</div>
+              </Link>
+              <Link to="/bangalore/custom-marble-sculptures" className="p-5 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+                <div className="text-sm text-muted-foreground mb-2">Bangalore</div>
+                <div className="font-semibold">Custom Marble Sculptures</div>
+                <div className="text-xs text-muted-foreground mt-1">3D previews • Premium materials</div>
+              </Link>
+              <Link to="/bangalore/marble-temples-architectural-elements" className="p-5 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+                <div className="text-sm text-muted-foreground mb-2">Bangalore</div>
+                <div className="font-semibold">Temples & Architectural Elements</div>
+                <div className="text-xs text-muted-foreground mt-1">Columns • Arches • Balustrades</div>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -209,6 +246,18 @@ const OurServices = () => {
               </Button>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Small WhatsApp Quote Band */}
+      <section className="py-4 bg-accent/10 border-t border-accent/30">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">
+            Prefer WhatsApp? Get a quick quote in minutes.
+          </p>
+          <Button onClick={openQuickQuote} className="bg-green-500 hover:bg-green-600 text-white">
+            💬 Get Quote on WhatsApp
+          </Button>
         </div>
       </section>
 

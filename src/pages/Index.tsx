@@ -7,6 +7,8 @@ import WhatsAppBanner from "@/components/WhatsAppBanner";
 import { Suspense, lazy } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import logo from "@/assets/logo.png";
+import SEO from "@/components/SEO";
+import { SITE } from "@/lib/seo";
 
 const FeaturedProducts = lazy(() => import("@/components/FeaturedProducts"));
 const AboutSection = lazy(() => import("@/components/AboutSection"));
@@ -16,6 +18,13 @@ const ContactSection = lazy(() => import("@/components/ContactSection"));
 const Index = () => {
   return (
     <div className="min-h-screen bg-background relative">
+      <SEO
+        title="Premium Marble Statues, Sculptures & Artifacts in Bangalore"
+        description="Buy handcrafted marble statues, Hindu idols, custom sculptures, decorative artifacts and architectural elements in Bangalore. Premium craftsmanship and pan‑India delivery."
+        canonicalPath="/"
+        image={`${SITE.url}/placeholder.svg`}
+        type="website"
+      />
       {/* Beads overlay */}
       <BeadsRain density={3.5} />
       <Header />
@@ -71,6 +80,7 @@ const Index = () => {
             <div>
               <h3 className="text-lg font-bold mb-4">Explore</h3>
               <ul className="space-y-2 text-marble-white/70">
+                <li><a href="/bangalore/marble-statues" className="hover:text-accent transition-colors">Buy Marble Statues in Bangalore</a></li>
                 <li><a href="/blog" className="hover:text-accent transition-colors">Blog & Insights</a></li>
                 <li><a href="/marble-guide" className="hover:text-accent transition-colors">Marble Guide</a></li>
                 <li><a href="/care-maintenance" className="hover:text-accent transition-colors">Care & Maintenance</a></li>

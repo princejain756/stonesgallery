@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { blogPosts, categories } from '@/data/blogPosts';
 import Header from '@/components/Header';
+import SEO from '@/components/SEO';
 
 const Blog: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -63,6 +64,11 @@ const Blog: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Marble Blog & Insights — Craftsmanship, Design and Care"
+        description="Expert articles on marble craftsmanship, Hindu religious art, interior design ideas, sustainable sourcing and marble care."
+        canonicalPath="/blog"
+      />
       <Header />
 
       {/* Hero Section */}

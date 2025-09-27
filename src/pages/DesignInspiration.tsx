@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { ArrowRight, Palette, Home, Building, Heart } from "lucide-react";
+import SEO from "@/components/SEO";
 
 const DesignInspiration = () => {
   const designThemes = [
@@ -173,6 +174,11 @@ const DesignInspiration = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Marble Design Inspiration — Rooms, Themes and Ideas"
+        description="Get marble design ideas for living rooms, kitchens, bathrooms and more. Explore minimalist, classical, rustic and modern marble inspirations."
+        canonicalPath="/design-inspiration"
+      />
       <Header />
 
       {/* Hero Section */}

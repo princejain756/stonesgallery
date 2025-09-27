@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Star, CheckCircle, Users, Clock } from "lucide-react";
 import { useState } from "react";
 import WhatsAppRecipientSelector from "@/components/WhatsAppRecipientSelector";
+import SEO from "@/components/SEO";
 
 const ReligiousStatues = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -110,6 +111,11 @@ const ReligiousStatues = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Religious Marble Statues Manufacturer in Bangalore | Hindu Idols"
+        description="Traditional Hindu deity idols in premium marble — Shiva, Krishna, Ganesha, Durga and more. Custom sizes, authentic iconography, pan‑India delivery."
+        canonicalPath="/services/religious-statues"
+      />
       <Header />
 
       {/* Hero Section */}
@@ -195,6 +201,24 @@ const ReligiousStatues = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bangalore CTA */}
+      <section className="py-10 bg-accent/5">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Link to="/bangalore/hindu-marble-idols" className="p-6 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+              <div className="text-sm text-muted-foreground">Bangalore</div>
+              <div className="text-xl font-semibold">Hindu Marble Idols — Local Page</div>
+              <p className="text-sm text-muted-foreground mt-2">Explore sizes, finishes, FAQs and featured idols for Bengaluru customers.</p>
+            </Link>
+            <Link to="/bangalore/marble-statues" className="p-6 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+              <div className="text-sm text-muted-foreground">Bangalore</div>
+              <div className="text-xl font-semibold">Buy Marble Statues in Bangalore</div>
+              <p className="text-sm text-muted-foreground mt-2">Location page with guidance on materials, delivery and care.</p>
+            </Link>
           </div>
         </div>
       </section>

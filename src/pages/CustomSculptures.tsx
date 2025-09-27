@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Palette, Zap, Users, Trophy } from "lucide-react";
 import { useState } from "react";
 import WhatsAppRecipientSelector from "@/components/WhatsAppRecipientSelector";
+import SEO from "@/components/SEO";
 
 const CustomSculptures = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -134,6 +135,11 @@ const CustomSculptures = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title="Custom Marble Sculptures in Bangalore — Bespoke Stone Art"
+        description="Commission bespoke marble sculptures crafted by master artisans in Bangalore. 3D design previews, premium materials, and museum‑grade finishes."
+        canonicalPath="/services/custom-sculptures"
+      />
       <Header />
 
       {/* Hero Section */}
@@ -222,6 +228,22 @@ const CustomSculptures = () => {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Bangalore CTA */}
+      <section className="py-10 bg-accent/5">
+        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Link to="/bangalore/custom-marble-sculptures" className="p-6 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+            <div className="text-sm text-muted-foreground">Bangalore</div>
+            <div className="text-xl font-semibold">Custom Marble Sculptures — Local Page</div>
+            <p className="text-sm text-muted-foreground mt-2">Commission bespoke pieces with 3D previews, premium marbles and insured delivery.</p>
+          </Link>
+          <Link to="/bangalore/marble-statues" className="p-6 rounded-xl border bg-card/50 hover:border-accent/50 transition-colors">
+            <div className="text-sm text-muted-foreground">Bangalore</div>
+            <div className="text-xl font-semibold">Buy Marble Statues in Bangalore</div>
+            <p className="text-sm text-muted-foreground mt-2">Guidance for materials, finishes, sizes and care with FAQs.</p>
+          </Link>
         </div>
       </section>
 

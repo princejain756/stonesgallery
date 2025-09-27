@@ -22,6 +22,8 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Share2, Heart, ShieldCheck, Truck, Globe, Star, Maximize2, ArrowLeft } from "lucide-react";
 import { categoryLabel, getProductBySlug, getRelatedProducts } from "@/data/products";
+import SEO from "@/components/SEO";
+import { SITE } from "@/lib/seo";
 
 const ProductDetail = () => {
   const { slug } = useParams();
@@ -84,6 +86,41 @@ const ProductDetail = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
+      <SEO
+        title={product.name}
+        description={product.shortDescription}
+        canonicalPath={`/product/${product.slug}`}
+        image={product.images?.[0] ? `${SITE.url}${product.images[0]}` : undefined}
+        type="product"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: product.name,
+            description: product.shortDescription || product.description,
+            sku: product.sku,
+            image: product.images?.map((i) => (i.startsWith('http') ? i : `${SITE.url}${i}`)),
+            brand: { '@type': 'Brand', name: SITE.name },
+            aggregateRating: product.rating
+              ? {
+                  '@type': 'AggregateRating',
+                  ratingValue: product.rating,
+                  reviewCount: product.reviewsCount || 0,
+                }
+              : undefined,
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+              { '@type': 'ListItem', position: 2, name: 'Gallery', item: `${SITE.url}/gallery` },
+              { '@type': 'ListItem', position: 3, name: categoryLabel[product.category], item: `${SITE.url}/gallery` },
+              { '@type': 'ListItem', position: 4, name: product.name, item: `${SITE.url}/product/${product.slug}` },
+            ],
+          },
+        ]}
+      />
       <BeadsRain density={1.5} />
       <Header />
 
@@ -460,7 +497,7 @@ const ProductDetail = () => {
 
       {/* Sticky mobile bar */}
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-background/90 backdrop-blur border-t p-3 flex items-center gap-3 lg:hidden">
-        <img src={product.images[0]} alt="thumb" className="w-12 h-12 rounded object-cover border" />
+        <img src={product.images[0]} alt={`${product.name} thumbnail`} className="w-12 h-12 rounded object-cover border" />
         <div className="min-w-0 flex-1">
           <div className="text-sm font-medium truncate">{product.name}</div>
           <div className="text-xs text-muted-foreground">{product.priceLabel || "Price on Request"}</div>
@@ -472,4 +509,3 @@ const ProductDetail = () => {
 };
 
 export default ProductDetail;
-

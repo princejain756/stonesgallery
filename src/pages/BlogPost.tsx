@@ -32,6 +32,8 @@ import { blogPosts } from '@/data/blogPosts';
 import { blogStorage } from '@/lib/blogStorage';
 import Header from '@/components/Header';
 import AISummarizer from '@/components/AISummarizer';
+import SEO from '@/components/SEO';
+import { SITE } from '@/lib/seo';
 
 // Function to render blog content with proper formatting
 const renderBlogContent = (content: string) => {
@@ -298,6 +300,32 @@ const BlogPost: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEO
+        title={post.title}
+        description={post.excerpt}
+        canonicalPath={`/blog/${post.slug}`}
+        image={post.image.startsWith('http') ? post.image : `${SITE.url}${post.image}`}
+        type="article"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          image: post.image.startsWith('http') ? post.image : `${SITE.url}${post.image}`,
+          author: { '@type': 'Person', name: post.author },
+          datePublished: post.date,
+          dateModified: post.date,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `${SITE.url}/blog/${post.slug}`,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: SITE.name,
+            logo: { '@type': 'ImageObject', url: `${SITE.url}/favicon.svg` },
+          },
+        }}
+      />
       <Header />
 
       {/* Reading Progress Bar */}

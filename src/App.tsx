@@ -18,6 +18,10 @@ import CareMaintenance from "./pages/CareMaintenance";
 import DesignInspiration from "./pages/DesignInspiration";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ProductDetail from "./pages/ProductDetail";
+import BangaloreMarbleStatues from "./pages/BangaloreMarbleStatues";
+import HinduMarbleIdolsBangalore from "./pages/HinduMarbleIdolsBangalore";
+import CustomMarbleSculpturesBangalore from "./pages/CustomMarbleSculpturesBangalore";
+import MarbleTemplesArchitecturalBangalore from "./pages/MarbleTemplesArchitecturalBangalore";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +46,11 @@ const App = () => (
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/product/:slug" element={<ProductDetail />} />
+            {/* Location & Pillar pages */}
+            <Route path="/bangalore/marble-statues" element={<BangaloreMarbleStatues />} />
+            <Route path="/bangalore/hindu-marble-idols" element={<HinduMarbleIdolsBangalore />} />
+            <Route path="/bangalore/custom-marble-sculptures" element={<CustomMarbleSculpturesBangalore />} />
+            <Route path="/bangalore/marble-temples-architectural-elements" element={<MarbleTemplesArchitecturalBangalore />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -5,6 +5,7 @@ import BeadsRain from "@/components/BeadsRain";
 import WhatsAppCTA from "@/components/WhatsAppCTA";
 import WhatsAppBanner from "@/components/WhatsAppBanner";
 import logo from "@/assets/logo.png";
+import SEO from "@/components/SEO";
 
 const ProductGallery = lazy(() => import("@/components/ProductGallery"));
 const PortfolioShowcase = lazy(() => import("@/components/PortfolioShowcase"));
@@ -13,6 +14,11 @@ const LuxuryShowcase = lazy(() => import("@/components/LuxuryShowcase"));
 const Gallery = () => {
   return (
     <div className="min-h-screen bg-background relative">
+      <SEO
+        title="Marble Statues & Sculptures Gallery in Bangalore"
+        description="Browse Stones Gallery’s collection of handcrafted marble statues, Hindu idols, custom sculptures, decorative artifacts and architectural elements."
+        canonicalPath="/gallery"
+      />
       {/* Beads overlay */}
       <BeadsRain density={2} />
       <Header />
@@ -84,6 +90,7 @@ const Gallery = () => {
             <div>
               <h3 className="text-lg font-bold mb-4">Explore</h3>
               <ul className="space-y-2 text-marble-white/70">
+                <li><a href="/bangalore/marble-statues" className="hover:text-accent transition-colors">Buy Marble Statues in Bangalore</a></li>
                 <li><a href="/gallery" className="hover:text-accent transition-colors">Gallery</a></li>
                 <li><a href="/blog" className="hover:text-accent transition-colors">Blog & Insights</a></li>
                 <li><a href="/marble-guide" className="hover:text-accent transition-colors">Marble Guide</a></li>

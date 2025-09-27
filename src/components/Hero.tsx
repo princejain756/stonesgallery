@@ -145,7 +145,7 @@ const Hero = () => {
             {/* Main featured statue */}
             <div className="absolute top-0 right-0 w-[50%] aspect-[3/4] animate-[float_8s_ease-in-out_infinite]">
               <div className="relative group">
-                <ProgressiveImg src={shivaStatue} alt="" loading="lazy" decoding="async"
+                <ProgressiveImg src={shivaStatue} alt="Lord Shiva marble statue" loading="lazy" decoding="async"
                   className="rounded-2xl shadow-2xl border-4 border-white/20" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <div className="absolute bottom-4 left-4 text-white">
@@ -159,7 +159,7 @@ const Hero = () => {
             {/* Krishna statue */}
             <div className="absolute left-0 top-8 w-[40%] aspect-[4/5] animate-[float_6s_ease-in-out_infinite]">
               <div className="relative group">
-                <ProgressiveImg src={krishnaStatue} alt="" loading="lazy" decoding="async"
+                <ProgressiveImg src={krishnaStatue} alt="Lord Krishna marble statue" loading="lazy" decoding="async"
                   className="rounded-2xl shadow-xl border-4 border-white/30" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <div className="absolute bottom-4 left-4 text-white">
@@ -173,7 +173,7 @@ const Hero = () => {
             {/* Ganesha statue */}
             <div className="absolute left-8 bottom-8 w-[38%] aspect-[4/3] animate-[float_7s_ease-in-out_infinite]">
               <div className="relative group">
-                <ProgressiveImg src={ganeshaStatue} alt="" loading="lazy" decoding="async"
+                <ProgressiveImg src={ganeshaStatue} alt="Lord Ganesha marble idol" loading="lazy" decoding="async"
                   className="rounded-2xl shadow-xl border-4 border-white/25" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <div className="absolute bottom-4 left-4 text-white">
@@ -187,7 +187,7 @@ const Hero = () => {
             {/* Dancing Girl - Premium accent */}
             <div className="absolute right-8 top-1/3 w-[25%] aspect-[3/4] animate-[float_5s_ease-in-out_infinite]">
               <div className="relative group">
-                <ProgressiveImg src={dancingGirl} alt="" loading="lazy" decoding="async"
+                <ProgressiveImg src={dancingGirl} alt="Dancing goddess marble sculpture" loading="lazy" decoding="async"
                   className="rounded-xl shadow-lg border-2 border-accent/30" />
                 <div className="absolute inset-0 bg-gradient-to-t from-accent/60 via-transparent to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <div className="absolute bottom-2 left-2 text-white">
@@ -200,7 +200,7 @@ const Hero = () => {
             {/* Buddha statue - Zen element */}
             <div className="absolute right-4 bottom-1/4 w-[28%] aspect-[4/5] animate-[float_9s_ease-in-out_infinite]">
               <div className="relative group">
-                <ProgressiveImg src={buddhaStatue} alt="" loading="lazy" decoding="async"
+                <ProgressiveImg src={buddhaStatue} alt="Buddha marble statue" loading="lazy" decoding="async"
                   className="rounded-xl shadow-lg border-2 border-primary/30" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <div className="absolute bottom-2 left-2 text-white">
@@ -214,7 +214,7 @@ const Hero = () => {
             {/* Fountain - Luxury element */}
             <div className="absolute left-1/3 top-1/2 w-[22%] aspect-[3/4] animate-[float_4s_ease-in-out_infinite]">
               <div className="relative group">
-                <ProgressiveImg src={fountainImage} alt="" loading="lazy" decoding="async"
+                <ProgressiveImg src={fountainImage} alt="White marble fountain" loading="lazy" decoding="async"
                   className="rounded-xl shadow-lg border-2 border-emerald-500/30" />
                 <div className="absolute inset-0 bg-gradient-to-t from-emerald-500/60 via-transparent to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <div className="absolute bottom-2 left-2 text-white">
