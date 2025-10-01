@@ -1,19 +1,12 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import BeadsRain from "@/components/BeadsRain";
 import Chatbot from "@/components/Chatbot";
 import WhatsAppCTA from "@/components/WhatsAppCTA";
-import WhatsAppBanner from "@/components/WhatsAppBanner";
-import { Suspense, lazy } from "react";
-import { Skeleton } from "@/components/ui/skeleton";
+ 
 import logo from "@/assets/logo.png";
 import SEO from "@/components/SEO";
 import { SITE } from "@/lib/seo";
-
-const FeaturedProducts = lazy(() => import("@/components/FeaturedProducts"));
-const AboutSection = lazy(() => import("@/components/AboutSection"));
-const Testimonials = lazy(() => import("@/components/Testimonials"));
-const ContactSection = lazy(() => import("@/components/ContactSection"));
+import HeroCarousel from "@/components/HeroCarousel";
+import ContactSection from "@/components/ContactSection";
 
 const Index = () => {
   return (
@@ -25,27 +18,140 @@ const Index = () => {
         image={`${SITE.url}/placeholder.svg`}
         type="website"
       />
-      {/* Beads overlay */}
-      <BeadsRain density={3.5} />
       <Header />
-      <main id="main-content" className="pt-16">
-        <Hero />
-        <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-16"><Skeleton className="h-10 w-1/3 mb-6" /><Skeleton className="h-64 w-full" /></div>}>
-          <FeaturedProducts />
-        </Suspense>
-        <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-16"><Skeleton className="h-10 w-1/3 mb-6" /><Skeleton className="h-64 w-full" /></div>}>
-          <AboutSection />
-        </Suspense>
-        <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-16"><Skeleton className="h-10 w-1/3 mb-6" /><Skeleton className="h-64 w-full" /></div>}>
-          <Testimonials />
-        </Suspense>
-        <Suspense fallback={<div className="max-w-7xl mx-auto px-6 py-16"><Skeleton className="h-10 w-1/3 mb-6" /><Skeleton className="h-64 w-full" /></div>}>
-          <ContactSection />
-        </Suspense>
-      </main>
+      <HeroCarousel />
 
-      {/* WhatsApp Banner */}
-      <WhatsAppBanner />
+      {/* Home content mimicking the referenced layout */}
+      <main id="main-content" className="">
+        {/* ABOUT US */}
+        <section id="about" className="bg-white">
+          <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-red-600 mb-6">ABOUT US</h2>
+              <div className="space-y-5 text-lg leading-8 text-zinc-700">
+                <p>
+                  Stones Gallery is your premier destination for high‑quality gangsaw granite slabs, marble and export services. 
+                  Specializing in Indian and exotic stone as well as quartzite and marble, we have built a strong reputation for 
+                  excellence and reliability among our clients.
+                </p>
+                <p>
+                  Our commitment is to provide superior customer service and a diverse selection of top‑grade gangsaw granites and 
+                  marble slabs. Our experienced team offers specialized solutions tailored to meet the unique needs of every project, 
+                  ensuring satisfaction from conception to completion.
+                </p>
+              </div>
+              <a href="#products" className="inline-block mt-8 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded">Read More</a>
+            </div>
+            <div className="w-full">
+              <div className="aspect-video w-full rounded shadow-xl overflow-hidden">
+                <iframe
+                  className="w-full h-full"
+                  src="https://www.youtube.com/embed/o6v71xuYEdo"
+                  title="Full Process Video"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PRODUCTS headline + two images */}
+        <section id="products" className="bg-zinc-50">
+          <div className="max-w-7xl mx-auto px-6 pt-10">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr,2fr] gap-10 items-start">
+              <h2 className="text-5xl md:text-6xl font-extrabold tracking-tight text-red-600">PRODUCTS</h2>
+              <p className="text-xl text-zinc-700">
+                Discover exquisite granites and marbles crafted with precision and passion at Stones Gallery. Explore our diverse
+                range of premium products tailored to elevate your spaces with timeless elegance.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 pb-16">
+              <img className="w-full h-[360px] object-cover rounded" src={new URL("../assets/miraclestonex_images_backup/interior-design-living-room-modern-furniture-46.jpg", import.meta.url).href} alt="Kitchen marble top" />
+              <img className="w-full h-[360px] object-cover rounded" src={new URL("../assets/miraclestonex_images_backup/interior-design-living-room-modern-furniture-is-the-descriptive-filename.jpg", import.meta.url).href} alt="Living space marble floor" />
+            </div>
+          </div>
+        </section>
+
+        {/* OUR PRESENCE */}
+        <section className="bg-white">
+          <div className="max-w-7xl mx-auto px-6 py-20">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-red-600 mb-6">OUR PRESENCE</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <p className="text-lg text-zinc-700 leading-8">
+                  Discover Stones Gallery's robust presence in the stone industry across key Indian states. With strategic locations,
+                  we deliver quality and reliability in every stone we produce and export worldwide.
+                </p>
+                <h3 className="mt-8 text-2xl font-bold">NORTH INDIA</h3>
+                <div className="mt-2 text-zinc-700">
+                  <p>Stones Gallery Pvt Ltd, Rajasthan</p>
+                  <p>Jaipur – Kishangarh – Ajmer National Highway</p>
+                  <p>Jaipur, Rajasthan, India</p>
+                  <p>+91 98765 43210</p>
+                </div>
+              </div>
+              <div>
+                <img className="w-full rounded shadow" src={new URL("../assets/miraclestonex_images_backup/interior-design-living-room-modern-furniture-52.jpg", import.meta.url).href} alt="Factory / facility" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* TRENDING PRODUCTS (dark strip with 4 images) */}
+        <section className="bg-zinc-900">
+          <div className="max-w-7xl mx-auto px-6 py-16">
+            <h2 className="text-5xl font-extrabold tracking-tight text-red-500 mb-10">TRENDING PRODUCTS</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {["buddha 2.jpg","interior-design-living-room-modern-furniture-23.webp","beautiful-marble-vase.webp","black-marble-washbasin.webp"].map((f,i)=> (
+                <img key={i} className="w-full aspect-square object-cover rounded" src={new URL(`../assets/miraclestonex_images_backup/${f}`, import.meta.url).href} alt="Trending product" />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* TEAM */}
+        <section className="bg-white">
+          <div className="max-w-7xl mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-red-600 mb-6">MEET OUR TEAM</h2>
+              <h3 className="text-3xl font-bold text-zinc-900 mb-4">Meet our exceptionally skilled team.</h3>
+              <p className="text-lg text-zinc-700 leading-8">
+                Behind our success stands a team of visionary leaders whose passion for quality and innovation drives our commitment
+                to excellence in stone manufacturing. Get to know the individuals who shape Stones Gallery into a premier provider of
+                high‑quality stone products and expert services.
+              </p>
+              <a href="#contact" className="inline-block mt-8 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded">Read More</a>
+            </div>
+            <div>
+              <img className="w-full rounded shadow" src={new URL("../assets/miraclestonex_images_backup/interior-design-living-room-modern-furniture-19.webp", import.meta.url).href} alt="Our team" />
+            </div>
+          </div>
+        </section>
+
+        {/* OVERVIEW stats */}
+        <section className="bg-zinc-50">
+          <div className="max-w-7xl mx-auto px-6 py-20">
+            <h2 className="text-5xl font-extrabold tracking-tight text-red-600 mb-12">COMPANY OVERVIEW</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                ["2.25 Lakh Sq ft", "Monthly Production"],
+                ["82+ Color Variant", "Range of Products"],
+                ["30+ Countries", "Export Markets"],
+                ["10K+", "Clientele"],
+              ].map(([title, subtitle], i) => (
+                <div key={i} className="bg-white rounded-lg border border-red-100 shadow-sm p-6">
+                  <div className="text-2xl font-extrabold text-zinc-900">{title}</div>
+                  <div className="text-zinc-600 mt-1">{subtitle}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT section */}
+        <ContactSection />
+      </main>
 
       {/* Footer */}
       <footer className="bg-charcoal text-marble-white py-12" role="contentinfo">

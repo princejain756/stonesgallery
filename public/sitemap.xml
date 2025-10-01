@@ -1,149 +1,258 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://stonesgallery.in/</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://stonesgallery.in/android-chrome-512x512.png</image:loc>
-      <image:title>Stones Gallery - Premium Marble Artistry & Sculptures</image:title>
-      <image:caption>Premium marble artistry and sculpture gallery in Bangalore</image:caption>
-    </image:image>
   </url>
-  
-  <!-- Main Product Categories -->
   <url>
     <loc>https://stonesgallery.in/gallery</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <url>
-    <loc>https://stonesgallery.in/religious-statues</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <url>
-    <loc>https://stonesgallery.in/custom-sculptures</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <url>
-    <loc>https://stonesgallery.in/decorative-artifacts</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <url>
-    <loc>https://stonesgallery.in/architectural-elements</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <!-- Services and Information Pages -->
-  <url>
-    <loc>https://stonesgallery.in/our-services</loc>
-    <lastmod>2024-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  
   <url>
-    <loc>https://stonesgallery.in/care-maintenance</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://stonesgallery.in/services</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
-  
+  <url>
+    <loc>https://stonesgallery.in/services/religious-statues</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/services/custom-sculptures</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/services/decorative-artifacts</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/services/architectural-elements</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
   <url>
     <loc>https://stonesgallery.in/marble-guide</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  
-  <url>
-    <loc>https://stonesgallery.in/design-inspiration</loc>
-    <lastmod>2024-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  
-  <!-- Blog Section -->
   <url>
-    <loc>https://stonesgallery.in/blog</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://stonesgallery.in/care-maintenance</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  
-  <!-- Blog Posts -->
   <url>
-    <loc>https://stonesgallery.in/blog/the-art-of-marble-sculpting</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://stonesgallery.in/blog-images/artofmarblesculpting.webp</image:loc>
-      <image:title>The Art of Marble Sculpting</image:title>
-      <image:caption>Mastering the ancient art of marble sculpting techniques</image:caption>
-    </image:image>
+    <loc>https://stonesgallery.in/design-inspiration</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-  
   <url>
-    <loc>https://stonesgallery.in/blog/from-quarry-to-creation</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://stonesgallery.in/blog-images/fromquarrytocreation.webp</image:loc>
-      <image:title>From Quarry to Creation</image:title>
-      <image:caption>Journey of marble from quarry to finished sculpture</image:caption>
-    </image:image>
+    <loc>https://stonesgallery.in/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-  
   <url>
-    <loc>https://stonesgallery.in/blog/marble-care-and-maintenance</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://stonesgallery.in/blog-images/marblecare.webp</image:loc>
-      <image:title>Marble Care and Maintenance</image:title>
-      <image:caption>Essential tips for maintaining your marble sculptures</image:caption>
-    </image:image>
+    <loc>https://stonesgallery.in/faqs</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-  
   <url>
-    <loc>https://stonesgallery.in/blog/spiritual-significance-of-marble-statues</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://stonesgallery.in/blog-images/spirtualsignificane.webp</image:loc>
-      <image:title>Spiritual Significance of Marble Statues</image:title>
-      <image:caption>Understanding the spiritual importance of marble religious statues</image:caption>
-    </image:image>
+    <loc>https://stonesgallery.in/bangalore/marble-statues</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
-  
   <url>
-    <loc>https://stonesgallery.in/blog/sustainable-marble-practices</loc>
-    <lastmod>2024-12-19</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://stonesgallery.in/bangalore/hindu-marble-idols</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/bangalore/custom-marble-sculptures</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/bangalore/marble-temples-architectural-elements</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/lord-ganesha-premium-marble</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://stonesgallery.in/blog-images/sustainablemarblepracitce.webp</image:loc>
-      <image:title>Sustainable Marble Practices</image:title>
-      <image:caption>Eco-friendly approaches to marble sculpting and sourcing</image:caption>
-    </image:image>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/lord-shiva-throne</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/lord-krishna-divine</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/buddha-enlightenment</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/maa-durga-warrior-goddess</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/dancing-goddess-custom-sculpture</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/white-marble-fountain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/marble-dining-table</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/decorative-ganesha-idol</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/black-marble-ganesha</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/buddha-elephant-sculpture</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/divine-dancer-sculpture</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/grey-stone-fountain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/luxury-waterfall-fountain</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/marble-vase-classic</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/acrylic-wall-art</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/black-marble-washbasin</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/acrylic-pendant-light</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/marble-pedestal-classic</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/marble-column-base-ringed</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/marble-temple-facade</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/interior-hall-columns</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/white-marble-table</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/feng-shui-wall-decor</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/elegant-dining-table</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/marble-dining-set</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/backlit-acrylic-wall-art</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/product/acrylic-glass-frame-luminous</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/blog/art-of-marble-sculpting</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/blog/choosing-perfect-marble-home</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/blog/spiritual-significance-marble-religious-art</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/blog/sustainable-marble-ethical-sourcing</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/blog/marble-care-maintenance-guide</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stonesgallery.in/blog/journey-marble-sculpture</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

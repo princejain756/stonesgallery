@@ -16,6 +16,7 @@ import ArchitecturalElements from "./pages/ArchitecturalElements";
 import MarbleGuide from "./pages/MarbleGuide";
 import CareMaintenance from "./pages/CareMaintenance";
 import DesignInspiration from "./pages/DesignInspiration";
+import Faqs from "./pages/Faqs";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ProductDetail from "./pages/ProductDetail";
 import BangaloreMarbleStatues from "./pages/BangaloreMarbleStatues";
@@ -46,6 +47,7 @@ const App = () => (
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/product/:slug" element={<ProductDetail />} />
+            <Route path="/faqs" element={<Faqs />} />
             {/* Location & Pillar pages */}
             <Route path="/bangalore/marble-statues" element={<BangaloreMarbleStatues />} />
             <Route path="/bangalore/hindu-marble-idols" element={<HinduMarbleIdolsBangalore />} />
